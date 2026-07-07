@@ -1,0 +1,39 @@
+@page "/pets/{Id:int}/edit"
+@rendermode InteractiveServer
+
+<PageTitle>Edit Pet</PageTitle>
+
+<h1>Edit Pet</h1>
+
+@if (pet is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <EditForm Model="pet" OnValidSubmit="Save">
+        <div class="mb-3">
+            <label>Name</label>
+            <InputText class="form-control" @bind-Value="pet.Name" />
+        </div>
+        
+        <div class="mb-3">
+            <label>Client</label>
+
+            <InputSelect class="form-select" @bind-Value="pet.ClientId">
+                @foreach (var client in clients)
+                {
+                    <option value="@client.Id">@client.Name</option>
+                }
+            </InputSelect>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Save
+        </button>
+
+        <a class="btn btn-secondary ms-2" href="/pets">
+            Cancel
+        </a>
+    </EditForm>
+}
