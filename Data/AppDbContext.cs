@@ -1,24 +1,39 @@
 using Microsoft.EntityFrameworkCore;
-using PetCarePro.Components.Pages;
 
 namespace PetCarePro.Data;
 
-public class AppDbContext : DbContext
+public class AppDbContext(DbContextOptions<AppDbContext> options)
+    : DbContext(options)
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options)
-        : base(options)
-    {
-    }
-    public DbSet<Clients> Clients { get; set; }
-}
+    public DbSet<Client> Clients => Set<Client>();
 
-public class Clients
-{
-    public int Id { get; set; }
-    private static string Name { get; set; }
-    private string Address { get; set; }
-    private string Zipcode { get; set; }
-    private string City { get; set; }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Client>().HasData(
+            new Client
+            {
+                Id = 1,
+                Name = "Acme BV",
+                Address = "Hoofdstraat 1",
+                Zipcode = "1234 AB",
+                City = "Amsterdam"
+            },
+            new Client
+            {
+                Id = 2,
+                Name = "Widgets NV",
+                Address = "Keizersgracht 42",
+                Zipcode = "5678 CD",
+                City = "Rotterdam"
+            },
+            new Client
+            {
+                Id = 3,
+                Name = "Gadgets BV",
+                Address = "Markt 7",
+                Zipcode = "9012 EF",
+                City = "Utrecht"
+            }
+        );
+    }
 }
-            
-            

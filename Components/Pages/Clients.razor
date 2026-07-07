@@ -1,21 +1,17 @@
 ﻿@page "/clients"
 @rendermode InteractiveServer
-@* @using NumberGuesser.Data *@
-@using PetCarePro.Data
-@inject AppDbContext Db
 
 <PageTitle>Clients</PageTitle>
 
 <h1>Clients</h1>
 
-@if (Clients is null)
+@if (clients == null)
 {
     <p>Loading...</p>
 }
 else
 {
     <table class="table table-striped">
-
         <thead>
         <tr>
             <th>ID</th>
@@ -25,8 +21,9 @@ else
             <th>City</th>
         </tr>
         </thead>
+
         <tbody>
-        @foreach (var client in Clients)
+        @foreach (var client in clients)
         {
             <tr>
                 <td>@client.Id</td>
@@ -34,14 +31,8 @@ else
                 <td>@client.Address</td>
                 <td>@client.Zipcode</td>
                 <td>@client.City</td>
-
             </tr>
         }
         </tbody>
     </table>
 }
-
-@* <p>Name: @Name</p> *@
-@* <p>Address: @Address</p> *@
-@* <p>Zipcode: @Zipcode</p> *@
-@* <p>City: @City</p> *@

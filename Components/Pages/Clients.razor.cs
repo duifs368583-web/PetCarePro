@@ -1,22 +1,18 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
+using PetCarePro.Data;
 
 namespace PetCarePro.Components.Pages;
 
-public partial class Clients: ComponentBase
+public partial class Clients : ComponentBase
 {
-    public int Id { get; set; }
-    private static string Name { get; set; } = "";
-    private string Address { get; set; } = "";
-    private string Zipcode { get; set; } = "";
-    private string City { get; set; } = "";
-}
+    [Inject]
+    private AppDbContext Db { get; set; } = default!;
 
-{
-private List<Clients>? clients;
+    protected List<Client>? clients;
 
-protected override async Task OnInitializedAsync()
-{       
-    Clients = await DbContext.Clients.ToListAsync();
-}
+    protected override async Task OnInitializedAsync()
+    {
+        clients = await Db.Clients.ToListAsync();
+    }
 }
