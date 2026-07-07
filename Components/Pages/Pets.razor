@@ -17,6 +17,7 @@ else
             <th>ID</th>
             <th>Pet</th>
             <th>Owner</th>
+            <th>Actions</th>
         </tr>
         </thead>
 
@@ -27,6 +28,9 @@ else
                 <td>@pet.Id</td>
                 <td>@pet.Name</td>
                 <td>@pet.Owner.Name</td>
+                <td>
+                    <a href="/pets/@pet.Id/edit">Edit</a>
+                </td>
             </tr>
         }
         </tbody>

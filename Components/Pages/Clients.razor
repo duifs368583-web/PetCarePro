@@ -5,6 +5,12 @@
 
 <h1>Clients</h1>
 
+<p>
+    <a class="btn btn-primary" href="/clients/new">
+        Add new client
+    </a>
+</p>
+
 @if (clients == null)
 {
     <p>Loading...</p>
@@ -19,6 +25,7 @@ else
             <th>Address</th>
             <th>Zipcode</th>
             <th>City</th>
+            <th></th>
         </tr>
         </thead>
 
@@ -31,6 +38,11 @@ else
                 <td>@client.Address</td>
                 <td>@client.Zipcode</td>
                 <td>@client.City</td>
+                <td>
+                    <a href="/clients/@client.Id/edit">
+                        Edit
+                    </a>
+                </td>
             </tr>
         }
         </tbody>

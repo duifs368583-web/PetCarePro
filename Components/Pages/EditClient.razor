@@ -1,0 +1,46 @@
+@page "/clients/new"
+@page "/clients/{Id:int}/edit"
+@rendermode InteractiveServer
+
+<PageTitle>@(Id == 0 ? "New Client" : "Edit Client")</PageTitle>
+
+<h1>@(Id == 0 ? "New Client" : "Edit Client")</h1>
+
+@if (client is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <EditForm Model="client" OnValidSubmit="Save">
+
+        <div class="mb-3">
+            <label>Name</label>
+            <InputText class="form-control" @bind-Value="client.Name" />
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <InputText class="form-control" @bind-Value="client.Address" />
+        </div>
+
+        <div class="mb-3">
+            <label>Zipcode</label>
+            <InputText class="form-control" @bind-Value="client.Zipcode" />
+        </div>
+
+        <div class="mb-3">
+            <label>City</label>
+            <InputText class="form-control" @bind-Value="client.City" />
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Save
+        </button>
+
+        <a class="btn btn-secondary ms-2" href="/clients">
+            Cancel
+        </a>
+
+    </EditForm>
+}
