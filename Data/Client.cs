@@ -11,4 +11,6 @@ public class Client
     public string Zipcode { get; set; } = "";
 
     public string City { get; set; } = "";
+
+    public List<Pet> Pets { get; set; } = [];
 }

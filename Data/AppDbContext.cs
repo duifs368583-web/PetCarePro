@@ -6,6 +6,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     : DbContext(options)
 {
     public DbSet<Client> Clients => Set<Client>();
+    public DbSet<Pet> Pets => Set<Pet>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -33,6 +34,21 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
                 Address = "Markt 7",
                 Zipcode = "9012 EF",
                 City = "Utrecht"
+            }
+        );
+
+        modelBuilder.Entity<Pet>().HasData(
+            new
+            {
+                Id = 1,
+                Name = "Buddy",
+                ClientId = 1
+            },
+            new
+            {
+                Id = 2,
+                Name = "Milo",
+                ClientId = 2
             }
         );
     }
