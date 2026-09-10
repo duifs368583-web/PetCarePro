@@ -17,4 +17,10 @@ public partial class Pets : ComponentBase
             .Include(p => p.Owner)
             .ToListAsync();
     }
+    private async Task Delete(Pet pet)
+    {
+        Db.Pets.Remove(pet);
+        await Db.SaveChangesAsync();
+        pets!.Remove(pet);
+    }
 }

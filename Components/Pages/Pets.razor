@@ -30,6 +30,11 @@ else
                 <td>@pet.Owner.Name</td>
                 <td>
                     <a href="/pets/@pet.Id/edit">Edit</a>
+                    
+                    <button class="btn btn-danger btn-sm ms-2"
+                            @onclick="() => Delete(pet)">
+                        Delete
+                    </button>
                 </td>
             </tr>
         }
