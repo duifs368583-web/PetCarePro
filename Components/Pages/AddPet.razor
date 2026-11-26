@@ -1,0 +1,30 @@
+@page "/addpet"
+@rendermode InteractiveServer
+
+<PageTitle>Add Pet</PageTitle>
+
+<h1>Add New Pet</h1>
+
+<EditForm Model="pet" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Pet name</label>
+        <InputText class="form-control" @bind-Value="pet.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Owner</label>
+        <InputSelect class="form-select" @bind-Value="pet.ClientId">
+            <option value="0">Select owner</option>
+            @foreach (var owner in owners)
+            {
+                <option value="@owner.Id">@owner.Name</option>
+            }
+        </InputSelect>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/pets" class="btn btn-secondary">Cancel</a>
+</EditForm>

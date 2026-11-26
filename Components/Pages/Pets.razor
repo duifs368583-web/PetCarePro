@@ -3,19 +3,29 @@
 
 <PageTitle>Pets</PageTitle>
 
-<h1>Pets</h1>
+<h1>Pet Registration</h1>
+
+<div class="mb-3">
+    <a href="/addpet" class="btn btn-primary">
+        Add new pet
+    </a>
+</div>
 
 @if (pets == null)
 {
     <p>Loading...</p>
 }
+else if (pets.Count == 0)
+{
+    <p>No pets have been registered yet.</p>
+}
 else
 {
-    <table class="table table-striped">
+    <table class="table table-striped table-hover">
         <thead>
         <tr>
             <th>ID</th>
-            <th>Pet</th>
+            <th>Name</th>
             <th>Owner</th>
             <th>Actions</th>
         </tr>
@@ -27,10 +37,13 @@ else
             <tr>
                 <td>@pet.Id</td>
                 <td>@pet.Name</td>
-                <td>@pet.Owner.Name</td>
+                <td>@(pet.Owner?.Name ?? "Unknown")</td>
                 <td>
-                    <a href="/pets/@pet.Id/edit">Edit</a>
-                    
+                    <a href="@($"/pets/{pet.Id}/edit")"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
                     <button class="btn btn-danger btn-sm ms-2"
                             @onclick="() => Delete(pet)">
                         Delete

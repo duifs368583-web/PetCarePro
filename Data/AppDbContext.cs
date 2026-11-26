@@ -7,49 +7,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 {
     public DbSet<Client> Clients => Set<Client>();
     public DbSet<Pet> Pets => Set<Pet>();
+    public DbSet<Cage> Cages => Set<Cage>();
+    public DbSet<Reservation> Reservations => Set<Reservation>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Client>().HasData(
-            new Client
-            {
-                Id = 1,
-                Name = "Acme BV",
-                Address = "Hoofdstraat 1",
-                Zipcode = "1234 AB",
-                City = "Amsterdam"
-            },
-            new Client
-            {
-                Id = 2,
-                Name = "Widgets NV",
-                Address = "Keizersgracht 42",
-                Zipcode = "5678 CD",
-                City = "Rotterdam"
-            },
-            new Client
-            {
-                Id = 3,
-                Name = "Gadgets BV",
-                Address = "Markt 7",
-                Zipcode = "9012 EF",
-                City = "Utrecht"
-            }
-        );
-
-        modelBuilder.Entity<Pet>().HasData(
-            new
-            {
-                Id = 1,
-                Name = "Buddy",
-                ClientId = 1
-            },
-            new
-            {
-                Id = 2,
-                Name = "Milo",
-                ClientId = 2
-            }
-        );
+        modelBuilder.Entity<Cage>()
+            .Property(c => c.Size)
+            .HasConversion<string>();
     }
 }

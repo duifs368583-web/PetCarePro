@@ -1,0 +1,25 @@
+@page "/overviewreservations"
+@rendermode InteractiveServer
+
+@using Radzen
+@using Radzen.Blazor
+@using PetCarePro.Data
+
+<PageTitle>Reservations overview</PageTitle>
+
+<h1>Reservations overview</h1>
+
+<RadzenCard>
+    <RadzenScheduler TItem="Reservation"
+                     Data="@Reservations"
+                     StartProperty="Start"
+                     EndProperty="End"
+                     TextProperty="Text"
+                     Style="height: 768px;"
+                     SelectedIndex="0">
+
+        <RadzenMonthView />
+        <RadzenYearView />
+
+    </RadzenScheduler>
+</RadzenCard>

@@ -1,9 +1,10 @@
+using System.ComponentModel.DataAnnotations;
 namespace PetCarePro.Data;
 
 public class Pet
 {
     // Voor Entity Framework
-    private Pet()
+    public Pet()
     {
     }
 
@@ -14,9 +15,12 @@ public class Pet
         Owner = owner;
         ClientId = owner.Id;
     }
-
+    
+    public Pet(bool empty)
+    {
+    }
     public int Id { get; set; }
-
+    [Required]
     public string Name { get; set; } = "";
 
     // Foreign key

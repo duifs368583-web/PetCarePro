@@ -16,7 +16,15 @@ public class Reservation : IValidatableObject
     public DateOnly EndDate { get; set; }
 
 
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    public DateTime Start => StartDate.ToDateTime(TimeOnly.MinValue);
+
+    public DateTime End => EndDate.ToDateTime(TimeOnly.MinValue);
+
+    public string Text =>
+        $"{Pet?.Name ?? "Unknown pet"} - Cage {Cage?.Name ?? "Unknown"}";
+
+    public IEnumerable<ValidationResult> Validate(
+        ValidationContext validationContext)
     {
         if (EndDate < StartDate)
         {
@@ -27,3 +35,4 @@ public class Reservation : IValidatableObject
         }
     }
 }
+        
